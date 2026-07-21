@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abroo Jalil — Technical Lead · GenAI Systems</title>
+<meta name="description" content="Abroo Jalil — Technical Lead building multi-agent AI systems, RAG pipelines and cloud-native GenAI on Azure. 8+ years at Folio3." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EFF2F5;        /* cool mist */
+  --card:#FAFBFC;
+  --ink:#0F1722;          /* deep ink navy */
+  --muted:#5C6675;
+  --line:#C9D1DA;
+  --azure:#1B4FD8;        /* primary / links */
+  --signal:#E8A33D;       /* running state / highlight */
+  --ok:#1E9E6A;           /* done state */
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'Archivo',system-ui,sans-serif;
+  --rail:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--paper);
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;
+  background-position:-1px -1px;
+  line-height:1.55;
+}
+::selection{background:var(--signal);color:var(--ink)}
+a{color:var(--azure)}
+button{font-family:inherit}
+
+/* ---------- top bar ---------- */
+header.top{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;
+  padding:12px 24px;background:rgba(239,242,245,.88);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.top .sys{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.top .sys b{font-weight:600}
+.top .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:8px;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{
+  font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--muted);
+  padding:6px 10px;border-radius:4px;
+}
+.top nav a:hover,.top nav a:focus-visible{color:var(--ink);background:#fff;outline:2px solid var(--azure);outline-offset:-2px}
+.kbd-hint{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:4px 8px;background:#fff;cursor:pointer}
+.kbd-hint:hover{border-color:var(--azure);color:var(--azure)}
+
+/* ---------- layout + rail ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative}
+.spine{
+  position:fixed;left:max(12px,calc((100vw - 1120px)/2 - 48px));top:120px;bottom:60px;width:2px;
+  background:var(--line);z-index:5;display:none;
+}
+@media(min-width:1240px){.spine{display:block}}
+.spine .fill{position:absolute;top:0;left:0;width:2px;background:var(--azure);height:0;transition:height .2s linear}
+
+/* ---------- section shell ---------- */
+section.agent{padding:72px 0 40px;scroll-margin-top:80px}
+.agent-head{display:flex;align-items:center;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+.agent-id{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.04em}
+.chip{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#fff;
+  transition:all .3s;
+}
+.agent.active .chip{border-color:var(--signal);color:#8a5b12;background:#FBF1DE}
+.agent.done .chip{border-color:var(--ok);color:var(--ok);background:#E7F5EF}
+.chip::before{content:'idle'}
+.agent.active .chip::before{content:'running'}
+.agent.done .chip::before{content:'done'}
+.agent-node{width:10px;height:10px;border-radius:50%;border:2px solid var(--line);background:var(--paper);transition:all .3s}
+.agent.active .agent-node{border-color:var(--signal);background:var(--signal)}
+.agent.done .agent-node{border-color:var(--ok);background:var(--ok)}
+
+/* ---------- hero ---------- */
+.hero{padding:88px 0 56px}
+.hero .eyebrow{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:20px}
+.hero .eyebrow b{color:var(--ink);font-weight:600}
+h1{
+  font-variation-settings:'wdth' 118;font-weight:850;line-height:.95;
+  font-size:clamp(44px,8.5vw,104px);letter-spacing:-.02em;text-transform:uppercase;
+}
+h1 .thin{font-variation-settings:'wdth' 72;font-weight:340;display:block;font-size:.42em;text-transform:none;letter-spacing:0;margin-top:14px;color:var(--muted)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+/* terminal trace */
+.trace{
+  background:var(--ink);color:#DCE4EE;border-radius:8px;border:1px solid #2A3648;
+  font-family:var(--mono);font-size:12.5px;line-height:1.9;padding:18px 20px;
+  min-height:236px;box-shadow:0 12px 32px rgba(15,23,34,.18);
+}
+.trace .bar{display:flex;gap:6px;margin-bottom:12px}
+.trace .bar i{width:9px;height:9px;border-radius:50%;background:#33445C;display:block}
+.trace .ln{white-space:pre-wrap;word-break:break-word}
+.trace .tag{color:var(--signal)}
+.trace .ok{color:#5BD6A2}
+.trace .dim{color:#7C8BA1}
+.cursor{display:inline-block;width:7px;height:14px;background:var(--signal);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
+.stats>div{padding:22px 20px;border-left:1px solid var(--line)}
+.stats>div:first-child{border-left:0}
+.stats .n{font-variation-settings:'wdth' 115;font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1}
+.stats .l{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stats>div:nth-child(3){border-left:0}.stats>div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ---------- projects ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.proj{
+  background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;
+  display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.proj:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 10px 28px rgba(15,23,34,.10)}
+.proj .kind{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--azure)}
+.proj h3{font-variation-settings:'wdth' 108;font-weight:750;font-size:21px;letter-spacing:-.01em}
+.proj p{color:var(--muted);font-size:14.5px}
+.proj .impact{font-family:var(--mono);font-size:12px;color:var(--ink);background:#FBF1DE;border:1px solid #EAD3A6;border-radius:4px;padding:6px 10px;align-self:flex-start}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-radius:3px;padding:2px 7px;color:var(--muted);background:#fff}
+
+/* ---------- skills ---------- */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.skills{grid-template-columns:1fr}}
+.skl{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
+.skl h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;color:var(--ink)}
+.skl ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+.skl li{font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px}
+.skl li.hot{border-color:var(--azure);color:var(--azure);font-weight:600}
+
+/* ---------- timeline ---------- */
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:28px;display:flex;flex-direction:column;gap:34px}
+.tl .t{position:relative}
+.tl .t::before{content:'';position:absolute;left:-35px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--azure)}
+.tl .yr{font-family:var(--mono);font-size:12px;color:var(--azure);font-weight:600;letter-spacing:.06em}
+.tl h4{font-variation-settings:'wdth' 106;font-weight:720;font-size:18px;margin:4px 0 6px}
+.tl p{color:var(--muted);font-size:14.5px;max-width:640px}
+
+/* ---------- contact ---------- */
+.contact{
+  background:var(--ink);color:#E7EDF5;border-radius:10px;padding:48px 40px;margin-bottom:80px;
+  display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;
+}
+.contact h2{font-variation-settings:'wdth' 115;font-weight:820;font-size:clamp(26px,4vw,40px);letter-spacing:-.01em;text-transform:uppercase}
+.contact .sub{font-family:var(--mono);font-size:13px;color:#93A3B8;margin-top:10px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  font-family:var(--mono);font-size:13px;font-weight:600;text-decoration:none;border-radius:6px;
+  padding:13px 22px;display:inline-block;transition:transform .15s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--signal);color:var(--ink)}
+.btn.ghost{border:1px solid #3C4C64;color:#E7EDF5}
+footer{padding:0 0 48px;font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:center}
+
+/* ---------- command palette ---------- */
+.pal-overlay{position:fixed;inset:0;background:rgba(15,23,34,.45);backdrop-filter:blur(3px);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:14vh 20px 0}
+.pal-overlay.open{display:flex}
+.pal{width:100%;max-width:560px;background:#fff;border-radius:10px;border:1px solid var(--line);box-shadow:0 24px 64px rgba(15,23,34,.3);overflow:hidden}
+.pal input{
+  width:100%;border:0;outline:0;font-family:var(--mono);font-size:15px;padding:18px 20px;
+  border-bottom:1px solid var(--line);background:transparent;color:var(--ink);
+}
+.pal .hint{font-family:var(--mono);font-size:11px;color:var(--muted);padding:10px 20px;border-bottom:1px solid var(--line);background:var(--paper)}
+.pal .out{font-family:var(--mono);font-size:12.5px;line-height:1.9;padding:16px 20px;min-height:96px;max-height:40vh;overflow:auto}
+.pal .out .tag{color:#B87A16}
+.pal .qs{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 18px}
+.pal .qs button{
+  font-family:var(--mono);font-size:11px;border:1px solid var(--line);background:var(--paper);
+  border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--muted);
+}
+.pal .qs button:hover{border-color:var(--azure);color:var(--azure)}
+:focus-visible{outline:2px solid var(--azure);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="spine" aria-hidden="true"><div class="fill" id="spineFill"></div></div>
+
+<header class="top">
+  <span class="sys"><span class="dot"></span><b>abroo.system</b> <span style="color:var(--muted)">/ supervisor online</span></span>
+  <nav aria-label="Sections">
+    <a href="#projects">projects</a>
+    <a href="#stack">stack</a>
+    <a href="#career">career</a>
+    <a href="#contact">contact</a>
+  </nav>
+  <button class="kbd-hint" id="palBtn" aria-label="Open command palette">⌘K · ask the supervisor</button>
+</header>
+
+<div class="wrap">
+
+  <!-- SUPERVISOR / HERO -->
+  <section class="hero agent" id="supervisor" data-agent="supervisor_agent">
+    <div class="agent-head">
+      <span class="agent-node" aria-hidden="true"></span>
+      <span class="agent-id">supervisor_agent</span>
+      <span class="chip" role="status"></span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Doha, Qatar · <b>Folio3</b> · 2017 → present</p>
+        <h1>Abroo<br>Jalil
+          <span class="thin">Technical Lead — I design multi-agent AI systems, RAG pipelines and cloud-native GenAI platforms on Azure, and lead the engineers who ship them.</span>
+        </h1>
+      </div>
+      <div class="trace" aria-label="Live system trace">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div id="traceBody" class="ln"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section class="agent" id="metrics" data-agent="metrics_agent">
+    <div class="agent-head">
+      <span class="agent-node" aria-hidden="true"></span>
+      <span class="agent-id">metrics_agent</span>
+      <span class="chip" role="status"></span>
+    </div>
+    <div class="stats">
+      <div><div class="n">8+</div><div class="l">Years shipping</div></div>
+      <div><div class="n">5</div><div class="l">Engineers led</div></div>
+      <div><div class="n">−45%</div><div class="l">Manual inspection (CV)</div></div>
+      <div><div class="n">+40%</div><div class="l">Speech pipeline throughput</div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="agent" id="projects" data-agent="projects_agent">
+    <div class="agent-head">
+      <span class="agent-node" aria-hidden="true"></span>
+      <span class="agent-id">projects_agent</span>
+      <span class="chip" role="status"></span>
+    </div>
+    <div class="grid2">
+      <article class="proj">
+        <span class="kind">Multi-agent orchestration</span>
+        <h3>Supervisor-pattern conversational AI</h3>
+        <p>Multi-agent system where a supervisor routes intent across specialist agents — the same pattern this page is built on. Automated evaluation, testing and monitoring wrap every workflow.</p>
+        <div class="tags"><span>LangChain</span><span>GPT-4</span><span>Azure Functions</span><span>Service Bus</span></div>
+      </article>
+      <article class="proj">
+        <span class="kind">GenAI product</span>
+        <h3>AI recommendation platform</h3>
+        <p>Generative AI recommendation and moderation platform. Production RAG pipelines with document vectorization and semantic search, built on Responsible AI principles.</p>
+        <div class="tags"><span>FastAPI</span><span>LangChain</span><span>Qdrant</span><span>OpenAI embeddings</span></div>
+      </article>
+      <article class="proj">
+        <span class="kind">Computer vision</span>
+        <h3>Solar defect detection</h3>
+        <p>YOLOv5 + PyTorch model deployed on Azure Containers to spot panel defects automatically instead of by hand.</p>
+        <span class="impact">impact: −45% manual inspection</span>
+        <div class="tags"><span>YOLOv5</span><span>PyTorch</span><span>Azure Containers</span></div>
+      </article>
+      <article class="proj">
+        <span class="kind">Speech AI</span>
+        <h3>Whisper summarization pipeline</h3>
+        <p>Speech-to-text summarization pipelines turning long audio into concise, searchable summaries.</p>
+        <span class="impact">impact: +40% throughput</span>
+        <div class="tags"><span>Whisper</span><span>Python</span><span>NLTK</span></div>
+      </article>
+      <article class="proj">
+        <span class="kind">Multimodal</span>
+        <h3>Text × image generation system</h3>
+        <p>Combined GPT-4 / 4o-mini text generation with Gemini 2.5 Flash image generation in one coherent product experience.</p>
+        <div class="tags"><span>GPT-4o-mini</span><span>Gemini 2.5 Flash</span><span>Prompt engineering</span></div>
+      </article>
+      <article class="proj">
+        <span class="kind">Trust &amp; safety</span>
+        <h3>Content moderation &amp; safety filtering</h3>
+        <p>Intelligent moderation layer using Azure Content Safety, wired into serverless microservices with secure auth and robust error handling.</p>
+        <div class="tags"><span>Azure Content Safety</span><span>Key Vault</span><span>REST APIs</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="agent" id="stack" data-agent="stack_agent">
+    <div class="agent-head">
+      <span class="agent-node" aria-hidden="true"></span>
+      <span class="agent-id">stack_agent</span>
+      <span class="chip" role="status"></span>
+    </div>
+    <div class="skills">
+      <div class="skl">
+        <h4>AI / GenAI</h4>
+        <ul>
+          <li class="hot">RAG</li><li class="hot">LangChain</li><li class="hot">Azure OpenAI</li>
+          <li>GPT-4 / 4o-mini</li><li>Gemini 2.5 Flash</li><li>Qdrant</li><li>Prompt engineering</li>
+          <li>Whisper</li><li>YOLOv5</li><li>PyTorch</li><li>Scikit-learn</li>
+        </ul>
+      </div>
+      <div class="skl">
+        <h4>Engineering</h4>
+        <ul>
+          <li class="hot">Python</li><li class="hot">FastAPI</li><li>TypeScript</li><li>React / Next.js</li>
+          <li>PostgreSQL</li><li>MongoDB</li><li>Microservices</li><li>REST APIs</li><li>API security · RBAC</li>
+        </ul>
+      </div>
+      <div class="skl">
+        <h4>Cloud &amp; MLOps</h4>
+        <ul>
+          <li class="hot">Azure Functions</li><li>Storage Blob</li><li>Service Bus</li><li>Key Vault</li>
+          <li>Content Safety</li><li>Docker</li><li>CI/CD · Azure DevOps</li><li>Monitoring &amp; evals</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREER -->
+  <section class="agent" id="career" data-agent="career_agent">
+    <div class="agent-head">
+      <span class="agent-node" aria-hidden="true"></span>
+      <span class="agent-id">career_agent</span>
+      <span class="chip" role="status"></span>
+    </div>
+    <div class="tl">
+      <div class="t">
+        <span class="yr">2017</span>
+        <h4>Joined Folio3 — full-stack foundations</h4>
+        <p>Shipped subscription &amp; billing systems (Stripe, NestJS), optimized React frontends by 25% with query caching, lazy loading and code splitting.</p>
+      </div>
+      <div class="t">
+        <span class="yr">ML era</span>
+        <h4>Applied machine learning in production</h4>
+        <p>Computer vision with YOLOv5 on Azure Containers, Whisper speech pipelines, and the MLOps workflows — CI/CD, automated testing, containerization — to run them reliably.</p>
+      </div>
+      <div class="t">
+        <span class="yr">GenAI era</span>
+        <h4>Lead Software Engineer — AI/ML Practice</h4>
+        <p>Leading a team of 5: multi-agent systems, production RAG, multimodal generation and enterprise Azure OpenAI deployments. Partnering with product to turn business goals into technical roadmaps.</p>
+      </div>
+      <div class="t">
+        <span class="yr">Beyond</span>
+        <h4>Community &amp; open source</h4>
+        <p>Contributor to React &amp; NestJS projects. Speaker at tech meetups on JS performance and AI architecture. B.S. Computer Science, NED University; ML by Andrew Ng (Coursera).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="agent" id="contact" data-agent="contact_agent" style="padding-bottom:0">
+    <div class="agent-head">
+      <span class="agent-node" aria-hidden="true"></span>
+      <span class="agent-id">contact_agent</span>
+      <span class="chip" role="status"></span>
+    </div>
+    <div class="contact">
+      <div>
+        <h2>Route your next<br>AI system to me</h2>
+        <p class="sub">supervisor.route(visitor → conversation)</p>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="mailto:aabroo.jalil@gmail.com">aabroo.jalil@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/aabroo-jalil/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>abroo.system v2.0 — designed as the thing it describes: a supervisor agent routing you through specialist agents.</footer>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div class="pal-overlay" id="palOverlay" role="dialog" aria-modal="true" aria-label="Ask the supervisor">
+  <div class="pal">
+    <input id="palInput" type="text" placeholder="ask the supervisor… e.g. “show me RAG work”" autocomplete="off" />
+    <div class="hint">the supervisor parses your intent and routes you to the right agent · esc to close</div>
+    <div class="out" id="palOut"><span class="tag">[supervisor]</span> awaiting query…</div>
+    <div class="qs">
+      <button data-q="projects">show projects</button>
+      <button data-q="rag">RAG experience</button>
+      <button data-q="lead">leadership</button>
+      <button data-q="stack">tech stack</button>
+      <button data-q="contact">hire abroo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- hero trace typing ---------- */
+const lines = [
+  ['[supervisor]','visitor detected → parsing intent'],
+  ['[supervisor]','routing → profile_agent'],
+  ['[profile_agent]','retrieved: Technical Lead · Python · GenAI · Azure','ok'],
+  ['[profile_agent]','8+ yrs @ Folio3 · multi-agent systems · production RAG','ok'],
+  ['[supervisor]','all agents online. scroll to execute pipeline ▾']
+];
+const traceBody = document.getElementById('traceBody');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function renderLine(tag, text, cls){
+  const el = document.createElement('div');
+  el.className = 'ln';
+  el.innerHTML = `<span class="tag">${tag}</span> <span class="${cls||'dim'}">${text}</span>`;
+  return el;
+}
+if (reduced){
+  lines.forEach(l => traceBody.appendChild(renderLine(...l)));
+} else {
+  let i = 0;
+  const cur = document.createElement('span'); cur.className = 'cursor';
+  traceBody.appendChild(cur);
+  (function next(){
+    if (i >= lines.length){ return; }
+    const [tag, text, cls] = lines[i++];
+    const el = renderLine(tag, '', cls);
+    traceBody.insertBefore(el, cur);
+    const span = el.querySelector('span:last-child');
+    let c = 0;
+    (function type(){
+      if (c <= text.length){
+        span.textContent = text.slice(0, c++);
+        setTimeout(type, 14);
+      } else setTimeout(next, 260);
+    })();
+  })();
+}
+
+/* ---------- pipeline status via IntersectionObserver ---------- */
+const agents = [...document.querySelectorAll('section.agent')];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    const el = e.target;
+    if (e.isIntersecting){
+      el.classList.add('active');
+    } else if (el.classList.contains('active') && e.boundingClientRect.top < 0){
+      el.classList.remove('active');
+      el.classList.add('done');
+    } else {
+      el.classList.remove('active');
+    }
+  });
+}, {rootMargin:'-15% 0px -55% 0px'});
+agents.forEach(a => io.observe(a));
+
+/* spine progress */
+const fill = document.getElementById('spineFill');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+  fill.style.height = (p * 100) + '%';
+}, {passive:true});
+
+/* ---------- command palette ---------- */
+const overlay = document.getElementById('palOverlay');
+const input = document.getElementById('palInput');
+const out = document.getElementById('palOut');
+const routes = [
+  {k:/project|work|built|rag|recommend|solar|whisper|vision|agent/i, id:'#projects', a:'projects_agent', m:'6 shipped systems loaded — RAG, CV, speech, multimodal, moderation.'},
+  {k:/stack|skill|tech|python|azure|langchain|tool/i, id:'#stack', a:'stack_agent', m:'stack indexed: AI/GenAI · engineering · cloud & MLOps.'},
+  {k:/career|lead|team|mentor|experience|year|journey|folio/i, id:'#career', a:'career_agent', m:'8-year arc at Folio3: full-stack → ML → GenAI lead of 5 engineers.'},
+  {k:/contact|hire|email|reach|linkedin|talk/i, id:'#contact', a:'contact_agent', m:'channel open: aabroo.jalil@gmail.com · LinkedIn.'},
+  {k:/metric|number|impact|result/i, id:'#metrics', a:'metrics_agent', m:'−45% manual inspection · +40% pipeline throughput · 5 engineers led.'}
+];
+function openPal(){ overlay.classList.add('open'); input.value=''; input.focus(); }
+function closePal(){ overlay.classList.remove('open'); }
+document.getElementById('palBtn').addEventListener('click', openPal);
+addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); overlay.classList.contains('open') ? closePal() : openPal(); }
+  if (e.key === 'Escape') closePal();
+});
+overlay.addEventListener('click', e => { if (e.target === overlay) closePal(); });
+function route(q){
+  const hit = routes.find(r => r.k.test(q)) || routes[0];
+  out.innerHTML =
+    `<div><span class="tag">[supervisor]</span> intent: “${q.replace(/</g,'&lt;')}”</div>` +
+    `<div><span class="tag">[supervisor]</span> routing → ${hit.a}</div>` +
+    `<div><span class="tag">[${hit.a}]</span> ${hit.m}</div>`;
+  setTimeout(() => { closePal(); document.querySelector(hit.id).scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}); }, 650);
+}
+input.addEventListener('keydown', e => { if (e.key === 'Enter' && input.value.trim()) route(input.value.trim()); });
+document.querySelectorAll('.pal .qs button').forEach(b => b.addEventListener('click', () => route(b.dataset.q)));
+</script>
+</body>
+</html>
