@@ -257,16 +257,16 @@ footer{padding:0 0 48px;font-family:var(--mono);font-size:11.5px;color:var(--mut
       </article>
       <article class="proj">
         <span class="kind">GenAI product</span>
-        <h3>AI recommendation platform</h3>
-        <p>Generative AI recommendation and moderation platform. Production RAG pipelines with document vectorization and semantic search, built on Responsible AI principles.</p>
+        <h3>AI recommendation &amp; moderation platform</h3>
+        <p>Generative AI product for recommendations and moderation. Production RAG pipelines with document vectorization and semantic search, built on Responsible AI principles.</p>
         <div class="tags"><span>FastAPI</span><span>LangChain</span><span>Qdrant</span><span>OpenAI embeddings</span></div>
       </article>
       <article class="proj">
-        <span class="kind">Computer vision</span>
+        <span class="kind">Computer vision · experimental POC</span>
         <h3>Solar defect detection</h3>
-        <p>YOLOv5 + PyTorch model deployed on Azure Containers to spot panel defects automatically instead of by hand.</p>
+        <p>Experimental proof of concept: a YOLOv5 + PyTorch model to spot panel defects automatically instead of by hand.</p>
         <span class="impact">impact: −45% manual inspection</span>
-        <div class="tags"><span>YOLOv5</span><span>PyTorch</span><span>Azure Containers</span></div>
+        <div class="tags"><span>YOLOv5</span><span>PyTorch</span></div>
       </article>
       <article class="proj">
         <span class="kind">Speech AI</span>
@@ -339,7 +339,7 @@ footer{padding:0 0 48px;font-family:var(--mono);font-size:11.5px;color:var(--mut
       <div class="t">
         <span class="yr">ML era</span>
         <h4>Applied machine learning in production</h4>
-        <p>Computer vision with YOLOv5 on Azure Containers, Whisper speech pipelines, and the MLOps workflows — CI/CD, automated testing, containerization — to run them reliably.</p>
+        <p>Whisper speech pipelines, a computer-vision proof of concept with YOLOv5, and the MLOps workflows — CI/CD, automated testing, containerization — to run them reliably.</p>
       </div>
       <div class="t">
         <span class="yr">GenAI era</span>
@@ -461,7 +461,7 @@ const overlay = document.getElementById('palOverlay');
 const input = document.getElementById('palInput');
 const out = document.getElementById('palOut');
 const routes = [
-  {k:/project|work|built|rag|recommend|solar|whisper|vision|agent/i, id:'#projects', a:'projects_agent', m:'6 shipped systems loaded — RAG, CV, speech, multimodal, moderation.'},
+  {k:/project|work|built|rag|recommend|solar|whisper|vision|agent/i, id:'#projects', a:'projects_agent', m:'6 projects loaded — RAG, CV, speech, multimodal, moderation.'},
   {k:/stack|skill|tech|python|azure|langchain|tool/i, id:'#stack', a:'stack_agent', m:'stack indexed: AI/GenAI · engineering · cloud & MLOps.'},
   {k:/career|lead|team|mentor|experience|year|journey|folio/i, id:'#career', a:'career_agent', m:'8-year arc at Folio3: full-stack → ML → GenAI lead of 5 engineers.'},
   {k:/contact|hire|email|reach|linkedin|talk/i, id:'#contact', a:'contact_agent', m:'channel open: aabroo.jalil@gmail.com · LinkedIn.'},
